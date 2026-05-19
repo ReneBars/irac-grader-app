@@ -1,0 +1,81 @@
+{
+  "id": "torts_negligence_irac_v1",
+  "title": "Torts \u2014 Negligence (IRAC)",
+  "max_points": 20,
+  "criteria": [
+    {
+      "id": "issue",
+      "section": "I",
+      "description": "Identifies the precise legal issue and parties involved.",
+      "max_points": 4,
+      "keywords": [
+        "negligence",
+        "duty",
+        "breach",
+        "plaintiff",
+        "defendant",
+        "cause of action",
+        "liability"
+      ]
+    },
+    {
+      "id": "rule",
+      "section": "R",
+      "description": "States the governing rule with core elements (duty, breach, causation, damages).",
+      "max_points": 6,
+      "keywords": [
+        "duty",
+        "breach",
+        "causation",
+        "damages",
+        "reasonable person",
+        "proximate cause",
+        "but-for",
+        "foreseeable"
+      ]
+    },
+    {
+      "id": "analysis",
+      "section": "A",
+      "description": "Applies rules to material facts with clear reasoning (links facts to each element).",
+      "max_points": 6,
+      "keywords": [
+        "because",
+        "since",
+        "therefore",
+        "here",
+        "given",
+        "fact",
+        "likely",
+        "unlikely",
+        "as a result"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "section": "C",
+      "description": "Reaches a clear, qualified conclusion that follows from the analysis.",
+      "max_points": 2,
+      "keywords": [
+        "therefore",
+        "conclude",
+        "it is likely",
+        "it is unlikely",
+        "more likely than not"
+      ]
+    },
+    {
+      "id": "organization",
+      "section": "Overall",
+      "description": "IRAC structure & clarity (headings or strong transitions, readable sentences).",
+      "max_points": 2,
+      "keywords": [
+        "Issue",
+        "Rule",
+        "Application",
+        "Analysis",
+        "Conclusion"
+      ]
+    }
+  ]
+}

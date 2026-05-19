@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="result-header">
+  <h1>Grading Results</h1>
+  <p class="rubric-name">{{ rubric.title }}</p>
+</section>
+
+<div class="score-card">
+  <div class="score-ring">
+    <svg viewBox="0 0 120 120" class="ring-svg">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+      <circle cx="60" cy="60" r="52" fill="none"
+              stroke="{% if total.percent >= 70 %}#16a34a{% elif total.percent >= 50 %}#f59e0b{% else %}#ef4444{% endif %}"
+              stroke-width="10" stroke-linecap="round"
+              stroke-dasharray="{{ (total.percent / 100) * 326.73 }} 326.73"
+              transform="rotate(-90 60 60)"/>
+    </svg>
+    <div class="score-value">{{ total.percent }}<span class="pct">%</span></div>
+  </div>
+  <div class="score-meta">
+    <span class="score-earned">{{ total.earned }} / {{ total.max }} pts</span>
+    <span class="score-label
+      {% if total.percent >= 70 %} grade-good{% elif total.percent >= 50 %} grade-ok{% else %} grade-low{% endif %}">
+      {% if total.percent >= 70 %}Strong{% elif total.percent >= 50 %}Developing{% else %}Needs Work{% endif %}
+    </span>
+  </div>
+</div>
+
+{% if model_overlap is not none %}
+<div class="overlap-bar">
+  <span class="overlap-label">Model-answer overlap</span>
+  <div class="bar-track">
+    <div class="bar-fill" style="width:{{ (model_overlap * 100)|round(1) }}%"></div>
+  </div>
+  <span class="overlap-pct">{{ (model_overlap * 100)|round(1) }}%</span>
+</div>
+{% endif %}
+
+<section class="criteria-table-wrap">
+  <h2>Criteria Breakdown</h2>
+  <table class="criteria-table">
+    <thead>
+      <tr>
+        <th>Criterion</th>
+        <th class="col-pts">Points</th>
+        <th>Rationale</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td class="criterion-name">{{ row.description }}</td>
+        <td class="col-pts">
+          <span class="pts-badge
+            {% if row.earned >= row.max_points * 0.7 %} badge-good{% elif row.earned >= row.max_points * 0.4 %} badge-ok{% else %} badge-low{% endif %}">
+            {{ row.earned }} / {{ row.max_points }}
+          </span>
+        </td>
+        <td class="rationale">{{ row.rationale }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="detected-structure">
+  <h2>Detected IRAC Structure</h2>
+  <div class="irac-grid">
+    {% for key in ["issue","rule","analysis","conclusion"] %}
+    <div class="irac-card">
+      <h3 class="irac-label">{{ key[0]|upper }}</h3>
+      <h4>{{ key|title }}</h4>
+      <p>{{ sections.get(key) or "Not detected" }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="actions">
+  <a href="{{ url_for('index') }}" class="btn-primary">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+    Grade Another
+  </a>
+</div>
+{% endblock %}

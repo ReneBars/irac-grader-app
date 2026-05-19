@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Practice your IRAC writing</h1>
+  <p class="subtitle">Paste a hypothetical, select a rubric, and get instant structured feedback on your Issue&ndash;Rule&ndash;Analysis&ndash;Conclusion response.</p>
+</section>
+
+<form class="grade-form" action="{{ url_for('grade') }}" method="post">
+  <div class="form-group">
+    <label for="rubric_id">Rubric</label>
+    <select id="rubric_id" name="rubric_id">
+      {% for rid, rname in rubrics %}
+      <option value="{{ rid }}">{{ rname }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="prompt">Hypothetical</label>
+    <textarea id="prompt" name="prompt" rows="5" placeholder="Paste or type the fact pattern here...">{{ sample_prompt }}</textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="model">Model Answer <span class="optional">(optional)</span></label>
+    <textarea id="model" name="model" rows="5" placeholder="Paste a model answer for overlap comparison...">{{ sample_model }}</textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="answer">Your Answer</label>
+    <textarea id="answer" name="answer" rows="10" placeholder="Write your IRAC response here..."></textarea>
+  </div>
+
+  <button type="submit" class="btn-primary">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    Grade My Answer
+  </button>
+</form>
+{% endblock %}

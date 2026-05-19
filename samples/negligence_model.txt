@@ -1,0 +1,7 @@
+Issue: Whether Dan is liable to Paula for negligence after backing into her on the sidewalk.
+
+Rule: Negligence requires duty, breach, causation (actual and proximate), and damages. Drivers owe a duty of reasonable care to foreseeable pedestrians and cyclists, including checking blind spots before backing. Breach occurs when conduct falls below a reasonable person standard. Actual causation is but-for the conduct; proximate cause requires foreseeability. Damages include physical injury and related losses.
+
+Application: Duty is satisfied because cyclists on sidewalks near driveways are foreseeable. Dan likely breached by failing to check his blind spot despite a posted sign encouraging extra caution; a reasonable person would physically look. But-for Dan's failure, the collision would likely not have occurred. The harm was a foreseeable result of inattentive backing from a driveway into a sidewalk, satisfying proximate cause. Paula's broken wrist and lost work establish damages.
+
+Conclusion: Dan is likely liable for negligence.
